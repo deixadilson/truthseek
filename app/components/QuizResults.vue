@@ -735,7 +735,7 @@ function barExtent(pct: number): string {
   align-items: center;
 }
 
-.quiz-share-dialog-root {
+:global(.quiz-share-dialog-root) {
   position: relative;
   z-index: 1100;
 }

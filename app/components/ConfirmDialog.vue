@@ -87,14 +87,10 @@ const emit = defineEmits<{
 const titleId = useId();
 const panelRef = ref<HTMLElement | null>(null);
 const confirmBtnRef = ref<HTMLElement | null>(null);
-/** Ignora o click residual do MenuItem que abriu o diálogo. */
-const openedAt = ref(0);
-
 watch(
   () => props.open,
   async (isOpen) => {
     if (!isOpen) return;
-    openedAt.value = performance.now();
     await nextTick();
     confirmBtnRef.value?.focus();
   },
@@ -102,8 +98,6 @@ watch(
 
 function handleDismiss() {
   if (props.busy) return;
-  // Clique que abriu via Menu ainda pode chegar no backdrop no mesmo gesto.
-  if (performance.now() - openedAt.value < 300) return;
   emit('cancel');
   emit('update:open', false);
 }

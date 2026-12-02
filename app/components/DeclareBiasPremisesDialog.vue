@@ -188,9 +188,9 @@ watch(
 </script>
 
 <style scoped>
-.declare-bias-dialog-root {
+:global(.declare-bias-dialog-root) {
   position: relative;
-  z-index: 100;
+  z-index: 1100;
 }
 
 .declare-bias-backdrop {

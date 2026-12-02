@@ -129,6 +129,8 @@
           </ol>
         </section>
 
+        <GroupCatalogSections :key="group.id" :group="group" />
+
         <section v-if="subgroups.length > 0" class="subgroups card-style">
           <h2>Subgrupos</h2>
           <ul>

@@ -13,12 +13,14 @@
       </NuxtLink>
       <nav class="main-nav">
         <div class="desktop-nav-items">
-          <template v-if="user && userProfile">
-            <NuxtLink to="/" class="nav-link">Início</NuxtLink>
-            <span class="nav-separator">|</span>
-            <NuxtLink to="/categories" class="nav-link">Categorias</NuxtLink>
-            <span class="nav-separator">|</span>
-            <NuxtLink to="/user/profile" class="nav-link user-profile-link">
+          <NuxtLink to="/" class="nav-link">Início</NuxtLink>
+          <span class="nav-separator">|</span>
+          <NuxtLink to="/categories" class="nav-link">Categorias</NuxtLink>
+
+          <!-- Authenticated and profile loaded -->
+          <template v-if="isAuthenticated && userProfile">
+            <span key="auth-sep" class="nav-separator">|</span>
+            <NuxtLink key="auth-profile" to="/user/profile" class="nav-link user-profile-link">
               <img
                 :src="userProfile.avatar_path ? `${avatarBucketPath}/${userProfile.avatar_path}` : defaultUserAvatar"
                 alt="Avatar"
@@ -28,18 +30,23 @@
               <span>{{ userProfile.username }}</span>
             </NuxtLink>
           </template>
-          <template v-else>
-            <NuxtLink to="/" class="nav-link">Início</NuxtLink>
-            <span class="nav-separator">|</span>
-            <NuxtLink to="/categories" class="nav-link">Categorias</NuxtLink>
-            <span class="nav-auth-group">
-              <NuxtLink to="/user/signup" class="nav-cta-primary">Criar meu perfil</NuxtLink>
-              <NuxtLink to="/user/login" class="nav-cta-secondary">Entrar</NuxtLink>
+
+          <!-- Authenticated but profile is still loading -->
+          <template v-else-if="isAuthenticated">
+            <span key="loading-sep" class="nav-separator">|</span>
+            <span key="loading-profile" class="nav-link user-profile-link nav-profile-skeleton" aria-hidden="true">
+              <span class="nav-avatar-skeleton" />
             </span>
           </template>
+
+          <!-- Guest: strictly when NOT authenticated -->
+          <span v-else key="guest-group" class="nav-auth-group">
+            <NuxtLink to="/user/signup" class="nav-cta-primary">Criar meu perfil</NuxtLink>
+            <NuxtLink to="/user/login" class="nav-cta-secondary">Entrar</NuxtLink>
+          </span>
         </div>
-        <NotificationBell v-if="user && userProfile" class="nav-notification-bell" />
-        <div v-if="user && userProfile" class="desktop-nav-items desktop-user-items">
+        <NotificationBell v-if="isAuthenticated && userProfile" class="nav-notification-bell" />
+        <div v-if="isAuthenticated && userProfile" class="desktop-nav-items desktop-user-items">
           <span class="nav-separator">|</span>
           <a href="#" @click.prevent="handleLogout" class="nav-link">Sair</a>
         </div>
@@ -52,19 +59,30 @@
 
     <div class="mobile-nav-overlay" :class="{ 'open': isMobileMenuOpen }" @click="closeMobileMenu">
       <nav class="mobile-nav-content" :class="{ 'open': isMobileMenuOpen }">
-        <template v-if="user && userProfile">
-          <NuxtLink to="/user/profile" class="user-nav-link-mobile" @click="closeMobileMenu">
-            <img :src="userProfile.avatar_path ? `${avatarBucketPath}/${userProfile.avatar_path}` : defaultUserAvatar" alt="Avatar" class="nav-user-avatar-mobile" @error="onNavAvatarError" />
-            <span>Meu Perfil</span>
-          </NuxtLink>
-          <NuxtLink to="/" class="mobile-nav-item" @click="closeMobileMenu">
-            <Icon name="lucide:home" :size="18" class="mobile-nav-icon" aria-hidden="true" />
-            <span>Início</span>
-          </NuxtLink>
-          <NuxtLink to="/categories" class="mobile-nav-item" @click="closeMobileMenu">
-            <Icon name="lucide:layout-grid" :size="18" class="mobile-nav-icon" aria-hidden="true" />
-            <span>Categorias</span>
-          </NuxtLink>
+        <!-- Logged-in profile link at top -->
+        <NuxtLink
+          v-if="isAuthenticated && userProfile"
+          key="mobile-profile"
+          to="/user/profile"
+          class="user-nav-link-mobile"
+          @click="closeMobileMenu"
+        >
+          <img :src="userProfile.avatar_path ? `${avatarBucketPath}/${userProfile.avatar_path}` : defaultUserAvatar" alt="Avatar" class="nav-user-avatar-mobile" @error="onNavAvatarError" />
+          <span>Meu Perfil</span>
+        </NuxtLink>
+
+        <!-- Static nav links (always visible) -->
+        <NuxtLink to="/" class="mobile-nav-item" @click="closeMobileMenu">
+          <Icon name="lucide:home" :size="18" class="mobile-nav-icon" aria-hidden="true" />
+          <span>Início</span>
+        </NuxtLink>
+        <NuxtLink to="/categories" class="mobile-nav-item" @click="closeMobileMenu">
+          <Icon name="lucide:layout-grid" :size="18" class="mobile-nav-icon" aria-hidden="true" />
+          <span>Categorias</span>
+        </NuxtLink>
+
+        <!-- Authenticated items -->
+        <template v-if="isAuthenticated && userProfile">
           <div class="mobile-nav-divider" aria-hidden="true" />
           <GroupShortcutsNav variant="mobile" @navigate="closeMobileMenu" />
           <div class="mobile-nav-divider" aria-hidden="true" />
@@ -73,32 +91,24 @@
             <span>Sair</span>
           </a>
         </template>
-        <template v-else>
-          <NuxtLink to="/" class="mobile-nav-item" @click="closeMobileMenu">
-            <Icon name="lucide:home" :size="18" class="mobile-nav-icon" aria-hidden="true" />
-            <span>Início</span>
+
+        <!-- Guest auth buttons (only when NOT authenticated) -->
+        <div v-else-if="!isAuthenticated" key="mobile-guest-auth" class="mobile-nav-auth">
+          <NuxtLink
+            to="/user/signup"
+            class="mobile-cta-primary"
+            @click="closeMobileMenu"
+          >
+            Criar meu perfil
           </NuxtLink>
-          <NuxtLink to="/categories" class="mobile-nav-item" @click="closeMobileMenu">
-            <Icon name="lucide:layout-grid" :size="18" class="mobile-nav-icon" aria-hidden="true" />
-            <span>Categorias</span>
+          <NuxtLink
+            to="/user/login"
+            class="mobile-cta-secondary"
+            @click="closeMobileMenu"
+          >
+            Entrar
           </NuxtLink>
-          <div class="mobile-nav-auth">
-            <NuxtLink
-              to="/user/signup"
-              class="mobile-cta-primary"
-              @click="closeMobileMenu"
-            >
-              Criar meu perfil
-            </NuxtLink>
-            <NuxtLink
-              to="/user/login"
-              class="mobile-cta-secondary"
-              @click="closeMobileMenu"
-            >
-              Entrar
-            </NuxtLink>
-          </div>
-        </template>
+        </div>
       </nav>
     </div>
 
@@ -128,6 +138,16 @@ const userProfile = useProfile();
 const router = useRouter();
 const toast = useToast();
 const { refreshBlockedIds, blockedIds } = useBlock();
+
+const isAuthenticated = computed(() => Boolean(authUserId.value || (user.value as any)?.id || user.value?.sub));
+
+// Fetch user profile during SSR so the layout renders authenticated state immediately
+await useAsyncData('layout-user-profile', async () => {
+  const userId = authUserId.value;
+  if (!userId) return null;
+  await fetchAndSetUserProfile(userId);
+  return userProfile.value;
+});
 
 const isMobileMenuOpen = ref(false);
 const defaultUserAvatar = '/images/default-avatar.png';
@@ -387,6 +407,23 @@ watch(authUserId, (userId) => {
   width: 28px; height: 28px;
   border-radius: 50%; object-fit: cover;
   border: 1px solid var(--primary-color-light);
+}
+
+.nav-profile-skeleton {
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.nav-avatar-skeleton {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--header-text) 25%, transparent);
+  animation: nav-avatar-pulse 1.2s ease-in-out infinite;
+}
+@keyframes nav-avatar-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
 }
 
 .mobile-menu-toggle {

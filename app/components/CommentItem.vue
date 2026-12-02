@@ -470,9 +470,7 @@ async function saveEdit() {
 
 function confirmDelete() {
   if (!props.comment.id || !isAuthor.value) return;
-  window.setTimeout(() => {
-    showDeleteConfirm.value = true;
-  }, 100);
+  showDeleteConfirm.value = true;
 }
 
 function openReportDialog() {

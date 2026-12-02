@@ -307,9 +307,9 @@ watch(
 </script>
 
 <style scoped>
-.follow-list-dialog-root {
+:global(.follow-list-dialog-root) {
   position: relative;
-  z-index: 60;
+  z-index: 1100;
 }
 
 .follow-backdrop {

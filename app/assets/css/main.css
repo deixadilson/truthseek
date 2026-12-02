@@ -232,10 +232,28 @@ a.button-tertiary {
   margin: 0;
 }
 .markdown-content blockquote {
+  position: relative;
   margin: 0.5rem 0 0.65rem;
-  padding: 0.2rem 0.8rem;
-  border-left: 3px solid var(--border-color);
+  padding: 0.25rem 0.8rem 0.25rem 2.3rem;
   color: #555;
+}
+.markdown-content blockquote::before {
+  content: '\201C';
+  position: absolute;
+  left: 0.15rem;
+  top: -0.25rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--primary-color) 40%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+.markdown-content blockquote > :first-child {
+  margin-top: 0;
+}
+.markdown-content blockquote > :last-child {
+  margin-bottom: 0;
 }
 .markdown-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

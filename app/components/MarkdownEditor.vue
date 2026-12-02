@@ -510,10 +510,31 @@ onBeforeUnmount(() => {
 }
 
 .markdown-editor-content :deep(blockquote) {
+  position: relative;
   margin: 0.5rem 0;
-  padding: 0.25rem 0.75rem;
-  border-left: 3px solid var(--border-color);
+  padding: 0.25rem 0.75rem 0.25rem 2.3rem;
   color: #555;
+}
+
+.markdown-editor-content :deep(blockquote)::before {
+  content: '\201C';
+  position: absolute;
+  left: 0.15rem;
+  top: -0.25rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--primary-color) 40%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.markdown-editor-content :deep(blockquote > :first-child) {
+  margin-top: 0;
+}
+
+.markdown-editor-content :deep(blockquote > :last-child) {
+  margin-bottom: 0;
 }
 
 .markdown-editor-content :deep(code) {
@@ -571,7 +592,7 @@ onBeforeUnmount(() => {
   resize: vertical;
 }
 
-.link-dialog-root {
+:global(.link-dialog-root) {
   position: relative;
   z-index: 1100;
 }

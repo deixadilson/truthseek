@@ -14,6 +14,93 @@ export type Database = {
   }
   public: {
     Tables: {
+      author_groups: {
+        Row: {
+          author_id: string
+          group_id: string
+          note: string | null
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          group_id: string
+          note?: string | null
+          sort_order?: number
+        }
+        Update: {
+          author_id?: string
+          group_id?: string
+          note?: string | null
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "author_groups_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "authors"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "author_groups_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "biases_with_details"
+            referencedColumns: ["category_id"]
+          },
+          {
+            foreignKeyName: "author_groups_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authors: {
+        Row: {
+          bio: string | null
+          birth_year: number | null
+          created_at: string
+          death_year: number | null
+          full_name: string | null
+          id: string
+          name: string
+          nationality: string | null
+          portrait_path: string | null
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          bio?: string | null
+          birth_year?: number | null
+          created_at?: string
+          death_year?: number | null
+          full_name?: string | null
+          id?: string
+          name: string
+          nationality?: string | null
+          portrait_path?: string | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          bio?: string | null
+          birth_year?: number | null
+          created_at?: string
+          death_year?: number | null
+          full_name?: string | null
+          id?: string
+          name?: string
+          nationality?: string | null
+          portrait_path?: string | null
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       biases: {
         Row: {
           created_at: string
@@ -1281,6 +1368,136 @@ export type Database = {
           target_type?: string
           user_id?: string
           vote_type?: number
+        }
+        Relationships: []
+      }
+      work_authors: {
+        Row: {
+          author_id: string
+          role: string
+          sort_order: number
+          work_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          role?: string
+          sort_order?: number
+          work_id: string
+        }
+        Update: {
+          author_id?: string
+          role?: string
+          sort_order?: number
+          work_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_authors_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "authors"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_authors_work_id_fkey"
+            columns: ["work_id"]
+            isOneToOne: false
+            referencedRelation: "works"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      work_groups: {
+        Row: {
+          group_id: string
+          note: string | null
+          sort_order: number
+          work_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          group_id: string
+          note?: string | null
+          sort_order?: number
+          work_id: string
+        }
+        Update: {
+          group_id?: string
+          note?: string | null
+          sort_order?: number
+          work_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_groups_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "biases_with_details"
+            referencedColumns: ["category_id"]
+          },
+          {
+            foreignKeyName: "work_groups_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_groups_work_id_fkey"
+            columns: ["work_id"]
+            isOneToOne: false
+            referencedRelation: "works"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      works: {
+        Row: {
+          amazon_url: string | null
+          cover_image_path: string | null
+          created_at: string
+          id: string
+          isbn: string | null
+          original_language: string | null
+          original_title: string | null
+          publication_year: number | null
+          slug: string
+          summary: string | null
+          title: string
+          updated_at: string
+          work_type: string
+        }
+        ComputedFields: never
+        Insert: {
+          amazon_url?: string | null
+          cover_image_path?: string | null
+          created_at?: string
+          id?: string
+          isbn?: string | null
+          original_language?: string | null
+          original_title?: string | null
+          publication_year?: number | null
+          slug: string
+          summary?: string | null
+          title: string
+          updated_at?: string
+          work_type?: string
+        }
+        Update: {
+          amazon_url?: string | null
+          cover_image_path?: string | null
+          created_at?: string
+          id?: string
+          isbn?: string | null
+          original_language?: string | null
+          original_title?: string | null
+          publication_year?: number | null
+          slug?: string
+          summary?: string | null
+          title?: string
+          updated_at?: string
+          work_type?: string
         }
         Relationships: []
       }

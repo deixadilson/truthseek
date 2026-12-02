@@ -184,7 +184,8 @@ async function submitReport() {
 </script>
 
 <style scoped>
-.report-dialog-root {
+/* Headless UI portals the Dialog root without the scoped attribute. */
+:global(.report-dialog-root) {
   position: relative;
   z-index: 1100;
 }

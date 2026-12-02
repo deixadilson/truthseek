@@ -215,9 +215,9 @@ function closeHistory() {
   color: var(--primary-color-hover);
 }
 
-.history-dialog-root {
+:global(.history-dialog-root) {
   position: relative;
-  z-index: 1000;
+  z-index: 1100;
 }
 
 .history-backdrop {

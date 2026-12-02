@@ -1,6 +1,6 @@
 <template>
   <section class="group-members-sidebar card-style" aria-label="Membros do grupo">
-    <h4 class="members-heading">Membros</h4>
+    <GroupCardHeader title="Membros" :to="detailsPath" link-label="Ver todos os membros" compact />
 
     <p v-if="isLoading" class="members-status">
       <LoadingMessage message="Carregando..." :icon-size="14" />
@@ -45,16 +45,8 @@
     </ul>
 
     <p v-if="showLimitHint" class="members-limit-hint">
-      Mostrando os {{ members.length }} com mais influência
+      Mostrando os {{ members.length }} mais influentes
     </p>
-
-    <NuxtLink
-      v-if="detailsPath"
-      :to="detailsPath"
-      class="members-details-link"
-    >
-      Ver ranking completo
-    </NuxtLink>
   </section>
 </template>
 
@@ -166,15 +158,6 @@ watch(
   padding: 1rem 1.1rem;
 }
 
-.members-heading {
-  margin: 0 0 0.75rem;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--primary-color);
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.5rem;
-}
-
 .members-status {
   margin: 0;
   font-size: 0.85rem;
@@ -262,20 +245,6 @@ watch(
   font-size: 0.75rem;
   color: #888;
   line-height: 1.3;
-}
-
-.members-details-link {
-  display: inline-block;
-  margin-top: 0.65rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--primary-color);
-  text-decoration: none;
-}
-
-.members-details-link:hover {
-  text-decoration: none;
-  color: var(--primary-color-dark);
 }
 
 .member-meta :deep(.influence-badge) {

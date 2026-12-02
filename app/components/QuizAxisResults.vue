@@ -644,7 +644,7 @@ async function publishToHostGroup() {
   gap: 0.65rem;
 }
 
-.quiz-share-dialog-root {
+:global(.quiz-share-dialog-root) {
   position: relative;
   z-index: 1100;
 }

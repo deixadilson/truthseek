@@ -631,17 +631,29 @@ async function goToPublicProfile() {
 .bias-influence-row {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.35rem;
   margin-top: 0;
   line-height: 1.15;
+  min-width: 0;
+}
+.bias-influence-row :deep(.influence-badge) {
+  min-width: 0;
+  flex: 0 1 auto;
 }
 .influence-points {
+  flex-shrink: 0;
   font-size: 0.75rem;
   color: #555;
+  white-space: nowrap;
 }
 
-.endorse-actions { display: flex; gap: 0.25rem; }
+.endorse-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.25rem;
+  margin-left: 0.35rem;
+}
 .endorse-btn {
   background: none;
   border: none;
